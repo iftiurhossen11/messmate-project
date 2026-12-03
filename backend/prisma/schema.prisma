@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  fullName     String
+  email        String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  sessions     Session[]
+  memberships  MessMember[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Mess {
+  id          String       @id @default(cuid())
+  name        String
+  currency    String       @default("BDT")
+  billingMode String       @default("FIXED")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  members     MessMember[]
+  meals       MealRecord[]
+  monthlyMealCharges MonthlyMealCharge[]
+  deposits    Deposit[]
+  expenses    Expense[]
+  auditLogs   AuditLog[]
+}
+
+model MessMember {
+  id        String       @id @default(cuid())
+  messId    String
+  userId    String
+  role      String       @default("MEMBER")
+  status    String       @default("ACTIVE")
+  joinedAt  DateTime     @default(now())
+  mess      Mess         @relation(fields: [messId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  meals     MealRecord[]
+  monthlyMealCharges MonthlyMealCharge[]
+  deposits  Deposit[]
+
+  @@unique([messId, userId])
+  @@index([userId])
+  @@index([messId, status])
+}
+
+model MealRecord {
+  id             String     @id @default(cuid())
+  messId         String
+  memberId       String
+  date           DateTime
+  lunchCount     Int        @default(0)
+  dinnerCount    Int        @default(0)
+  amountPaisa    Int?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  mess           Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member         MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([messId, memberId, date])
+  @@index([messId, date])
+}
+
+model MonthlyMealCharge {
+  id          String     @id @default(cuid())
+  messId      String
+  memberId    String
+  year        Int
+  month       Int
+  amountPaisa Int
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  mess        Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member      MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([messId, memberId, year, month])
+  @@index([messId, year, month])
+}
+
+model Deposit {
+  id          String     @id @default(cuid())
+  messId      String
+  memberId    String
+  amountPaisa Int
+  method      String     @default("CASH")
+  status      String     @default("VERIFIED")
+  depositedAt DateTime   @default(now())
+  note        String?
+  createdAt   DateTime   @default(now())
+  mess        Mess       @relation(fields: [messId], references: [id], onDelete: Cascade)
+  member      MessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([messId, depositedAt])
+  @@index([memberId])
+}
+
+model Expense {
+  id                String   @id @default(cuid())
+  messId            String
+  category          String
+  description       String
+  amountPaisa       Int
+  eligibleForMeals  Boolean  @default(false)
+  spentAt           DateTime @default(now())
+  createdAt         DateTime @default(now())
+  mess              Mess     @relation(fields: [messId], references: [id], onDelete: Cascade)
+
+  @@index([messId, spentAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  messId     String
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+  mess       Mess     @relation(fields: [messId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([messId, createdAt])
+  @@index([userId])
+}

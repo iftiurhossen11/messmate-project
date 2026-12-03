@@ -1,0 +1,848 @@
+
+
+
+MESSMATE
+
+
+Smart Mess, Hostel & Meal Management Platform
+
+
+PROJECT PROPOSAL
+
+
+A secure, transparent and automated platform for meal tracking,financial management and multi-mess operations.
+
+
+Project Type: Commercial SaaS Web ApplicationDevelopment Approach: Full Custom DevelopmentTarget Market: BangladeshDocument Version: 1.0  |  December 2026
+
+
+
+
+
+1. Executive Summary
+
+MessMate is a web-based Mess, Hostel and Meal Management Platform designed to simplify daily meal records, member deposits, shared expenses, monthly bills and outstanding dues. The platform aims to replace error-prone handwritten registers and disconnected spreadsheets with a centralized, transparent and auditable digital system.
+
+MessMate will be developed as a multi-tenant Software-as-a-Service (SaaS) product. Multiple messes can use the same platform while keeping their members, financial records and operational data isolated from one another. The initial release will focus on the core workflow required by student and bachelor messes, with a path to support hostels and larger residential organizations.
+
+
+
+2. Background and Problem Statement
+
+Many shared living arrangements manage meals and monthly expenses through paper registers, spreadsheets or messaging applications. These methods can make it difficult to maintain consistent records, verify deposits, carry forward previous dues and resolve differences between members and managers.
+
+
+
+Daily lunch and dinner entries are recorded manually and may be missed or misread.
+
+
+
+Deposits, expenses and outstanding balances are often maintained in separate places.
+
+
+
+Previous-month dues and advance balances can be carried forward incorrectly.
+
+
+
+Members may not have timely access to their own meal and payment statements.
+
+
+
+Preparing a reliable month-end report can take significant time.
+
+
+
+Changes to records may be difficult to trace or verify.
+
+
+
+3. Proposed Solution
+
+MessMate will provide a single web application where mess owners and authorized managers can manage members, record meals, track deposits, register shared expenses and generate monthly statements. Members will be able to view their own records and current balance. The system will calculate bills using configurable pricing rules and preserve a history of important financial and administrative changes.
+
+
+
+4. Project Objectives
+
+
+
+Digitize daily lunch, dinner and other meal records.
+
+
+
+Automate member-wise bill, deposit, due and advance calculations.
+
+
+
+Maintain a clear record of shared expenses and financial transactions.
+
+
+
+Provide members with transparent access to their own statements.
+
+
+
+Generate daily, monthly and individual reports with export options.
+
+
+
+Support multiple independent messes on one SaaS platform.
+
+
+
+Protect personal and financial information through access controls and audit logs.
+
+
+
+
+
+
+
+5. Target Users and Stakeholders
+
+
+User Group
+
+
+Main Need
+
+
+Expected Use
+
+
+Mess Owner
+
+
+Overall control and financial visibility
+
+
+Create mess, configure rates, manage users and review reports
+
+
+Mess Manager
+
+
+Daily operational management
+
+
+Record meals, manage members and enter expenses
+
+
+Accountant
+
+
+Accurate financial records
+
+
+Record and verify deposits, maintain transactions and prepare statements
+
+
+Mess Member
+
+
+Personal transparency
+
+
+View meals, deposits, bills, due and payment history
+
+
+Platform Super Admin
+
+
+Platform operations
+
+
+Manage platform users, subscriptions and support operations
+
+
+
+6. Scope and Major Modules
+
+
+Authentication and Account Management: Registration, login, password reset, account verification, session management and optional multi-factor authentication.
+
+
+Mess Management: Create and configure a mess, billing cycle, currency, meal pricing mode, member limit and workspace settings.
+
+
+Member Management: Invite members, assign roles, manage membership status and maintain member profiles.
+
+
+Meal Management: Record lunch, dinner and other meal types; support skipped meals, bulk entry, corrections and meal history.
+
+
+Financial Management: Record deposits, payments, credits, previous dues, advance balances, invoices and transaction history.
+
+
+Expense Management: Track grocery, utilities, internet, cleaning and other shared expenses with dates, categories and receipt attachments.
+
+
+Reports and Analytics: Daily summaries, monthly reports, member statements, outstanding dues and PDF/CSV/Excel exports.
+
+
+Notifications: Payment reminders, deposit updates, billing-cycle alerts and administrative notifications.
+
+
+Security and Audit: Role-based access control, tenant isolation, activity logs and traceable financial corrections.
+
+
+Subscription Management: Free and paid plans, subscription status, billing history and future payment-gateway integration.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Core Business Rules and Calculation Logic
+
+MessMate will initially support two configurable billing modes. A mess will select the appropriate mode for a billing cycle; the system must avoid counting the same cost twice.
+
+
+
+7.1 Fixed Meal Pricing
+
+Lunch and dinner can have separately configured prices. A member's meal charge is calculated from the number of recorded meals multiplied by the applicable rate.
+
+Example: 20 lunches at ৳60 and 25 dinners at ৳60 = ৳2,700.
+
+
+
+7.2 Variable Meal Rate
+
+For a mess that distributes eligible food expenses across meals, the meal rate is calculated by dividing eligible meal expenses by the total recorded meals for the applicable cycle.
+
+Example: ৳30,000 eligible meal expenses ÷ 500 meals = ৳60 per meal.
+
+
+
+7.3 Member Balance
+
+Total Due = Previous Due + Current Charges − Payments − Credits. A positive result represents an amount payable; a negative result represents an advance balance.
+
+All monetary calculations will use a precise decimal or integer minor-unit representation, not binary floating-point arithmetic. Financial corrections will be recorded through adjustment or reversal entries rather than silently deleting historical transactions.
+
+
+
+8. Functional Requirements
+
+
+
+A registered user can create or join a mess through an invitation or approved workflow.
+
+
+
+A mess owner can assign authorized roles to members.
+
+
+
+An authorized manager can create, update and review meal records.
+
+
+
+The system can calculate member-wise charges based on the selected billing mode.
+
+
+
+Authorized users can record deposits and shared expenses.
+
+
+
+Members can view their own meal history, payment history and balance.
+
+
+
+The system can generate billing-cycle invoices and reports.
+
+
+
+The system can export supported reports in common document and spreadsheet formats.
+
+
+
+The platform can keep records of important changes and the user who made them.
+
+
+
+Data belonging to one mess must not be accessible to another mess without explicit authorization.
+
+
+
+9. Non-Functional Requirements
+
+
+
+Security: secure authentication, authorization, validation and protected data access.
+
+
+
+Privacy: tenant-level data isolation and controlled access to personal information.
+
+
+
+Reliability: database transactions for financial operations and regular backups.
+
+
+
+Usability: clear workflows suitable for users with basic digital skills.
+
+
+
+Responsiveness: usable layouts for desktop, tablet and mobile web browsers.
+
+
+
+Maintainability: modular code, documented APIs and automated tests.
+
+
+
+Scalability: architecture that can support additional messes and users over time.
+
+
+
+Auditability: traceable changes to meal, payment, expense and permission records.
+
+
+
+10. Proposed Technology Stack
+
+
+Layer
+
+
+Proposed Technology
+
+
+Frontend
+
+
+Next.js, React and TypeScript
+
+
+UI Styling
+
+
+Tailwind CSS and shadcn/ui
+
+
+Backend
+
+
+NestJS and TypeScript
+
+
+API Style
+
+
+REST API
+
+
+Database
+
+
+PostgreSQL
+
+
+ORM
+
+
+Prisma
+
+
+Testing
+
+
+Jest and API/integration testing
+
+
+Version Control
+
+
+Git and GitHub
+
+
+Deployment
+
+
+Frontend and backend hosting with managed PostgreSQL
+
+
+Optional Infrastructure
+
+
+Redis for caching and background jobs when required
+
+
+
+11. High-Level System Architecture
+
+Users access the Next.js web application through a browser. The frontend communicates with the NestJS REST API. The backend applies authentication, role permissions, tenant ownership checks and business rules before reading or writing data in PostgreSQL. Optional background processing and caching may be introduced as the product grows.
+
+Core backend modules will include authentication, users, messes, members, meals, payments, expenses, invoices, reports, notifications, subscriptions and audit logging.
+
+
+
+12. Database Design Overview
+
+The initial relational model is expected to include the following entities: users, messes, mess_members, roles, meal_types, meal_rates, meal_records, deposits, expenses, transactions, billing_cycles, invoices, notifications, audit_logs, plans and subscriptions.
+
+Records associated with a mess will carry an appropriate mess identifier and be checked against the authenticated user's membership and permissions. A user may belong to more than one mess. Unique constraints and database transactions will protect key financial workflows.
+
+
+
+13. Security and Privacy Plan
+
+
+
+Use Argon2id or an equivalent modern password-hashing approach.
+
+
+
+Enforce server-side role and object-level authorization on every protected API operation.
+
+
+
+Apply tenant isolation to all mess-specific records and queries.
+
+
+
+Validate and normalize user input; use safe database access patterns.
+
+
+
+Use secure transport (HTTPS), secure cookies/session handling and appropriate security headers.
+
+
+
+Apply rate limiting and account-protection controls to authentication endpoints.
+
+
+
+Maintain audit logs for financial changes, permission changes and administrative actions.
+
+
+
+Use verified payment-provider webhooks if online payments are added.
+
+
+
+Back up the database and test restoration procedures.
+
+
+
+Limit access to production secrets and never commit credentials to source control.
+
+
+
+14. User Interface and Main Pages
+
+
+
+Public website: Home, Features, Pricing, About and Contact.
+
+
+
+Authentication: Register, Login, Forgot Password and Account Verification.
+
+
+
+Member dashboard: Overview, My Meals, My Payments, My Due and Profile.
+
+
+
+Mess dashboard: Overview, Members, Meal Management, Deposits, Expenses, Transactions, Reports and Settings.
+
+
+
+Super Admin dashboard: Platform Overview, Users, Messes, Subscriptions, Support and Audit Logs.
+
+The interface will follow a modern SaaS dashboard style with a clean layout, accessible typography, clear financial summaries and responsive navigation. Bengali and English language support are planned.
+
+
+
+Development Roadmap
+
+
+
+
+
+Timeline
+
+
+Phase
+
+
+Deliverables
+
+
+Weeks 1–2
+
+
+Planning and Foundation
+
+
+Requirements, user flows, UI/UX, architecture, database design and repository setup.
+
+
+Weeks 3–4
+
+
+Authentication and Mess Management
+
+
+Registration, login, roles, mess creation, invitations and tenant access rules.
+
+
+Weeks 5–6
+
+
+Meal Management
+
+
+Meal types, pricing configuration, daily entries, bulk updates and history.
+
+
+Weeks 7–8
+
+
+Financial Management
+
+
+Deposits, expenses, ledger, balance calculation and billing-cycle invoices.
+
+
+Weeks 9–10
+
+
+Reports and Notifications
+
+
+Dashboards, statements, exports and notification workflows.
+
+
+Week 11
+
+
+Security and Testing
+
+
+Authorization tests, calculation tests, integration tests, backup and recovery checks.
+
+
+Week 12
+
+
+Deployment and Pilot
+
+
+Production setup, documentation, user acceptance testing and initial release.
+
+
+The 12-week timeline is an initial planning estimate for a solo developer. Actual duration will depend on available time, technical learning, testing findings and deployment needs.
+
+
+
+
+
+
+
+
+
+16. Minimum Viable Product (MVP)
+
+The first release will prioritize the features needed to run one or more messes reliably:
+
+
+
+User registration and login.
+
+
+
+Create a mess and invite members.
+
+
+
+Role-based access for owner, manager, accountant and member.
+
+
+
+Lunch and dinner tracking with fixed meal pricing.
+
+
+
+Deposit and shared-expense records.
+
+
+
+Previous due, current charges, payments and advance calculation.
+
+
+
+Member-wise monthly statement.
+
+
+
+Basic daily and monthly reports.
+
+
+
+Tenant isolation and audit history for important changes.
+
+Advanced AI assistance, automated payment gateway integration, native mobile applications and advanced analytics are outside the initial MVP scope.
+
+
+
+17. Business Model and Revenue Strategy
+
+MessMate is proposed as a freemium SaaS product. A free tier can help small messes try the platform, while paid tiers can offer higher member limits, exports, advanced reporting, multiple managers and priority support.
+
+
+Plan
+
+
+Indicative Price
+
+
+Possible Features
+
+
+Starter
+
+
+Free
+
+
+One mess, limited members, basic meal and due tracking
+
+
+Pro
+
+
+৳199 / mess / month
+
+
+More members, reports, exports and expense management
+
+
+Business
+
+
+৳499 / mess / month
+
+
+Advanced analytics, multiple managers and audit history
+
+
+Enterprise
+
+
+Custom
+
+
+Larger organizations, multiple locations and custom support
+
+These prices are preliminary hypotheses for market validation, not confirmed market rates. Pricing should be tested with prospective users and reviewed against operating costs.
+
+
+
+18. Market Validation and Pilot Plan
+
+
+
+Interview 20–30 prospective users, including students, bachelor mess members and managers.
+
+
+
+Observe how a small number of messes currently record meals, deposits and shared expenses.
+
+
+
+Run a pilot with approximately three messes and compare system statements with their existing records.
+
+
+
+Collect feedback on usability, calculation accuracy, trust and missing features.
+
+
+
+Test willingness to pay before finalizing subscription prices.
+
+
+
+Use pilot feedback to prioritize improvements before a wider launch.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+19. Risks and Mitigation
+
+
+Risk
+
+
+Mitigation
+
+
+Incorrect meal or payment entries
+
+
+Validation, edit history and clear member statements
+
+
+Calculation errors
+
+
+Documented rules, decimal-safe arithmetic and automated tests
+
+
+Unauthorized access
+
+
+RBAC, object-level checks and tenant isolation
+
+
+Financial disputes
+
+
+Transparent ledger, receipts and audit logs
+
+
+Data loss
+
+
+Automated backups and restoration testing
+
+
+Low adoption
+
+
+Simple onboarding, pilot feedback and a useful free plan
+
+
+Unclear willingness to pay
+
+
+Market interviews and pricing experiments
+
+
+
+20. Expected Outcomes
+
+
+
+A working web application for managing mess operations.
+
+
+
+Reduced dependence on handwritten meal and payment records.
+
+
+
+Faster monthly settlement and clearer member-wise balances.
+
+
+
+Improved visibility into deposits, expenses and outstanding dues.
+
+
+
+A secure multi-mess foundation suitable for future SaaS growth.
+
+
+
+A documented and demonstrable academic software project with startup potential.
+
+
+
+21. Future Enhancements
+
+
+
+AI-powered natural-language financial summaries.
+
+
+
+Anomaly alerts for duplicate or unusual entries.
+
+
+
+Payment gateway integration with verified transaction callbacks.
+
+
+
+Progressive Web App (PWA) capabilities and offline-friendly workflows.
+
+
+
+Advanced analytics and configurable reports.
+
+
+
+Support for larger hostels and multiple residential locations.
+
+
+
+22. Conclusion
+
+MessMate proposes a practical solution to a recurring operational problem in shared living arrangements. By combining meal tracking, financial records, member access, reporting and security in one web platform, the project aims to make mess management more accurate and transparent. Its modular, multi-tenant architecture provides a foundation for an academic demonstration today and a potential commercial SaaS product in the future.
+
+
+
+
+
+
+
+Appendix A — Key Assumptions and Decisions to Confirm
+
+
+
+Initial target market: student and bachelor messes in Bangladesh.
+
+
+
+Initial currency: Bangladeshi Taka (BDT).
+
+
+
+Initial platform: responsive web application.
+
+
+
+Initial billing mode: fixed lunch and dinner pricing; variable meal-rate mode can follow.
+
+
+
+Billing cycle boundaries and member joining/leaving proration rules must be finalized before implementation.
+
+
+
+Deposit verification workflow and payment-provider choice will be confirmed during product discovery.
+
+
+
+Final subscription prices will be decided after pilot testing.
+
+
