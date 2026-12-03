@@ -37,6 +37,14 @@ The development database is stored at `database/messmate.db`. It contains authen
 
 Local development uses SQLite. Production uses a separate PostgreSQL Prisma schema and migration set under `backend/prisma/postgres/`; the Render build applies those migrations to the configured database. The frontend proxies `/api` requests through Next.js so the HttpOnly session cookie remains first-party.
 
+## Available workflows
+
+- Register an account, create a mess, log in, and end a session.
+- Record daily lunch and dinner counts and save monthly member charges.
+- Record deposits and shared expenses, then review the monthly balances.
+- Download the monthly report as CSV or use **Save as PDF** to print it to a PDF file.
+- Browse previous monthly reports and return to the current month.
+
 ## Free GitHub-connected deployment
 
 GitHub Pages is static-only and cannot run the NestJS API or keep the database. This project is configured for automatic deploys from GitHub using a Render Blueprint, with Neon PostgreSQL for persistent data:

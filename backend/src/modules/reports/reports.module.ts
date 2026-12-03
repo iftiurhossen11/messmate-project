@@ -1,10 +1,20 @@
-import { Controller, Get, Module, Query, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Module,
+  Query,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import type { Response } from 'express';
 import { Type } from 'class-transformer';
 import { IsInt, Max, Min, ValidateIf } from 'class-validator';
 import { PrismaService } from '../../database/prisma.service.js';
 import { getActiveMessId } from '../../common/mess-access.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { AuthGuard, type AuthenticatedRequest } from '../auth/auth.guard.js';
+import { createMonthlyReportCsv } from './csv.js';
 
 class MonthlyReportQuery {
   @ValidateIf((query: MonthlyReportQuery) => query.year !== undefined)
@@ -95,6 +105,21 @@ class ReportsController {
         ),
       })),
     };
+  }
+
+  @Get('monthly.csv')
+  async monthlyCsv(
+    @Req() request: AuthenticatedRequest,
+    @Query() query: MonthlyReportQuery,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const report = await this.monthly(request, query);
+    const filename = `messmate-report-${report.year}-${String(report.month).padStart(2, '0')}.csv`;
+
+    response.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    response.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+
+    return createMonthlyReportCsv(report);
   }
 }
 

@@ -23,3 +23,47 @@ body {
 }
 button, a, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .messmate-report,
+  .messmate-report * {
+    visibility: visible;
+  }
+
+  .messmate-report {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0 !important;
+  }
+
+  .messmate-report-actions {
+    display: none !important;
+  }
+
+  .messmate-report table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .messmate-report thead {
+    display: table-header-group;
+  }
+
+  .messmate-report tr {
+    break-inside: avoid;
+  }
+}

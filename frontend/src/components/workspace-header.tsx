@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Bell } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { LogoutButton } from "@/components/logout-button";
 import { useDashboardUser } from "@/components/dashboard-session";
@@ -26,13 +25,6 @@ export function WorkspaceHeader() {
           >
             {initial}
           </Link>
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="grid size-10 place-items-center rounded-full border border-[#e7e1e8] bg-white text-[#4c4a52]"
-          >
-            <Bell size={18} />
-          </button>
           <LogoutButton />
         </div>
       </div>
